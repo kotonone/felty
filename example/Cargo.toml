@@ -18,4 +18,4 @@ lto = true
 opt-level = "z"
 panic = "abort"
 strip = true
-trim-paths = true
+trim-paths = "all"

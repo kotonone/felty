@@ -35,7 +35,7 @@ lto = true
 opt-level = "z"
 panic = "abort"
 strip = true
-trim-paths = true
+trim-paths = "all"
 ```
 
 また、felty の feature を無効化することでさらにサイズを削減することもできます。
