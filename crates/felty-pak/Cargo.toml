@@ -1,0 +1,16 @@
+[package]
+name = "felty-pak"
+version = "0.1.0"
+edition = "2021"
+authors = ["Kotone Fami <fami@ktnfm.com>"]
+description = "Package format for felty"
+license = "MIT"
+
+[features]
+default = ["writer"]
+writer = []
+
+[[bin]]
+name = "felty-pak"
+path = "src/bin/felty-pak.rs"
+required-features = ["writer"]
