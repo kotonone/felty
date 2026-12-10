@@ -169,6 +169,13 @@ impl FeltyApp {
             hook();
         }
 
+        // NOTE: カスタムプロトコルの応答は tokio::spawn で処理するため、ランタイムを起動しておく
+        let runtime = tokio::runtime::Builder::new_multi_thread()
+            .worker_threads(1)
+            .build()
+            .expect("Failed to create the Tokio runtime");
+        let _runtime_guard = runtime.enter();
+
         let mut event_loop = EventLoopBuilder::<FeltyEvents>::with_user_event().build();
 
         let proxy = event_loop.create_proxy();
@@ -205,6 +212,14 @@ impl FeltyApp {
             .with_window_icon(self.icon.clone())
             .build(&event_loop)
             .unwrap();
+
+        #[cfg(target_os = "linux")]
+        {
+            use gtk::prelude::WidgetExt;
+            use tao::platform::unix::WindowExtUnix;
+
+            window.gtk_window().realize();
+        }
 
         let custom_protocol_hook = self.custom_protocol_hook.clone();
 

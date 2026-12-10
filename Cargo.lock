@@ -730,6 +730,8 @@ dependencies = [
 name = "felty"
 version = "0.1.0"
 dependencies = [
+ "felty-pak",
+ "gtk",
  "http",
  "http_req",
  "icns",
@@ -771,6 +773,10 @@ dependencies = [
  "felty",
  "felty-build",
 ]
+
+[[package]]
+name = "felty-pak"
+version = "0.1.0"
 
 [[package]]
 name = "field-offset"

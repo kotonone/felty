@@ -9,11 +9,12 @@ description = "Super lightweight window creation framework based Sister-colored 
 license = "MIT"
 
 [dependencies]
+felty-pak = { path = "../felty-pak", default-features = false }
 wry = "0.47.2"
 idna_adapter = "=1.0.0"
 tao = "0.31.0"
 muda = "0.15.3"
-tokio = { version = "1.44.2", features = ["rt"], default-features = false }
+tokio = { version = "1.44.2", features = ["rt-multi-thread"], default-features = false }
 os_info = { version = "3.9.1", default-features = false }
 http = { version = "1.2.0", default-features = false }
 http_req = "0.13.1" # dev only
@@ -23,6 +24,9 @@ time = { version = "0.3.43", features = ["local-offset"], default-features = fal
 
 [target.'cfg(windows)'.dependencies]
 windows = { version = "0.62.2", features = ["Win32_UI_Shell", "Win32_Foundation", "Win32_UI_WindowsAndMessaging"] }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+gtk = "0.18.2"
 
 [build-dependencies]
 icns = "0.3.1"
