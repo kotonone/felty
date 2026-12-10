@@ -18,6 +18,37 @@ felty は、Web アプリケーションを実行可能ファイルに同梱し 
 cargo run -p felty-example
 ```
 
+### Web アプリ
+
+`example/web` は Vite アプリです。
+
+```shell
+cd example/web
+pnpm install
+pnpm dev
+```
+
+## パッケージ
+
+`felty-pak` はディレクトリとパッケージを相互に変換します。
+
+| コマンド | 説明 |
+| --- | --- |
+| `pack <source> <destination>` | ディレクトリをパッケージにまとめる |
+| `unpack <package> <destination>` | パッケージをディレクトリに展開する |
+| `list <package>` | エントリを一覧する |
+
+```shell
+# Web アプリをランタイムパッケージへまとめる
+cargo run -p felty-pak --bin felty-pak -- pack example/web/dist target/debug/Data/Assets/Example.Runtime.pak
+
+# public をアセットパッケージへまとめる
+cargo run -p felty-pak --bin felty-pak -- pack example/web/public target/debug/Data/Assets/Example.Assets.pak
+
+# 中身を確認する
+cargo run -p felty-pak --bin felty-pak -- list target/debug/Data/Assets/Example.Runtime.pak
+```
+
 ## Tips
 
 ### 軽量化を行う
