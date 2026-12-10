@@ -9,6 +9,7 @@ pub struct GlobalConfig {
     pub internal_protocol: String,
     pub internal_host: String,
     pub dev_server: String,
+    pub user_agent: Option<String>,
     pub package_prefix: String,
     pub runtime_package: String,
     pub assets_package: String,

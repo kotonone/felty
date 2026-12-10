@@ -233,7 +233,7 @@ impl FeltyApp {
             .with_autoplay(true)
             .with_accept_first_mouse(true)
             .with_incognito(true)
-            .with_user_agent(&format!("{}/{}", self.config.name, self.config.version))
+            .with_user_agent(user_agent(self.config.user_agent.as_deref(), &self.config.id, &self.config.version))
             .with_back_forward_navigation_gestures(false)
             .with_clipboard(true)
             .with_hotkeys_zoom(false)
@@ -357,7 +357,37 @@ impl FeltyApp {
     }
 }
 
+/// HTTP ヘッダーとして使える User-Agent を返します。
+/// user_agent の設定が有効ならそれを使い、未設定ならアプリ ID とバージョンを使います。
+fn user_agent(custom: Option<&str>, id: &str, version: &str) -> String {
+    let is_header_safe = |value: &str| !value.is_empty() && value.chars().all(|c| c.is_ascii_graphic() || c == ' ');
+
+    match custom {
+        Some(value) if is_header_safe(value) => value.to_owned(),
+        Some(value) => {
+            log::warn!("Ignoring invalid user_agent: {}", value);
+            format!("{}/{}", id, version)
+        }
+        None => format!("{}/{}", id, version),
+    }
+}
+
 pub fn run() {
     let config = get_global();
     FeltyApp::new(config.clone()).run();
+}
+
+#[cfg(test)]
+mod tests {
+    use super::user_agent;
+
+    #[test]
+    fn user_agent_is_ascii() {
+        assert_eq!(user_agent(Some("Example/1.0.0"), "com.example.app", "1.0.0"), "Example/1.0.0");
+        assert_eq!(user_agent(None, "com.example.app", "1.0.0"), "com.example.app/1.0.0");
+        assert_eq!(
+            user_agent(Some("サンプル/1.0.0"), "com.example.app", "1.0.0"),
+            "com.example.app/1.0.0"
+        );
+    }
 }
